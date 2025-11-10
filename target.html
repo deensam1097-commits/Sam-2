@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liens Dynamiques</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    a { text-decoration: none; }
+
+    .links-section {
+      margin: 80px auto;
+    }
+
+    .links-section h1 {
+      font-size: 2.5em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      letter-spacing: 3px;
+      color: #FFD700;
+      text-shadow: 0 0 10px #FFD700, 0 0 25px #FFA500;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+    }
+
+    li {
+      position: relative; /* pour que le lien recouvre tout le li */
+      width: 360px;
+      min-width: 360px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 30px 15px;
+      backdrop-filter: blur(6px);
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+      opacity: 0;
+      transform: translateY(50px);
+      animation: slideUp 0.8s forwards;
+    }
+
+    li:nth-child(1) { animation-delay: 0.2s; }
+    li:nth-child(2) { animation-delay: 0.4s; }
+    li:nth-child(3) { animation-delay: 0.6s; }
+    li:nth-child(4) { animation-delay: 0.8s; }
+    li:nth-child(5) { animation-delay: 1s; }
+    li:nth-child(6) { animation-delay: 1.2s; }
+
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    li:hover, li:focus-within {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.25);
+      outline: none;
+    }
+
+    li a {
+      position: absolute; /* lien recouvre tout le li */
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-size: 1.3em;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border-radius: 12px;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+
+    li a:hover, li a:focus {
+      color: #FFD700;
+      text-shadow: 0 0 10px #FFD700, 0 0 20px #FFA500;
+      outline: 2px solid #FFD700;
+    }
+
+    .retour {
+      margin-top: 50px;
+      display: inline-block;
+      padding: 24px 50px;
+      background: #FFD700;
+      color: #2a2a2a;
+      border-radius: 25px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: background 0.4s, transform 0.3s;
+      box-shadow: 0 0 10px #FFD700;
+      animation: float 3s ease-in-out infinite;
+      min-width: 240px;
+    }
+
+    .retour:hover, .retour:focus {
+      background: #FF8C00;
+      transform: scale(1.1) rotate(-2deg);
+      color: #fff;
+      outline: 2px solid #fff;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #FFD700, 0 0 20px #FFA500; }
+      to { text-shadow: 0 0 20px #FFFF66, 0 0 40px #FF8C00; }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="links-section">
+    <h1>🌟 MES SECTION DE PRESENTATION 🌟</h1>
+
+    <ul>
+      <li><a href="presentation.html" target="affiche">Présentation</a></li>
+      <li><a href="cv.html" target="affiche">CV</a></li>
+      <li><a href="site.html" target="affiche">Site</a></li>
+      <li><a href="tableau representative.html" target="affiche">Tableau Représentative</a></li>
+      <li><a href="tableau.html" target="affiche">Tableau</a></li>
+      <li><a href="formulaire.html" target="affiche">Formulaire</a></li>
+    </ul>
+
+    <a href="accueil.html" target="affiche" class="retour">⬅ RETOUR</a>
+  </div>
+
+</body>
+</html>

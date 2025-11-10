@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulaire animé dynamique</title>
+  <style>
+    /* === STYLE GLOBAL === */
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(180deg, #d9d9d9, #f4f4f4);
+      color: #222;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* === ANIMATIONS === */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === EN-TÊTE === */
+    .entete {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, #3a3a3a, #6b6b6b);
+      color: white;
+      padding: 20px;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      animation: fadeDown 1.2s ease-out;
+      position: relative;
+      z-index: 10;
+    }
+
+    .entete h2 {
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    a img {
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+
+    a img:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    /* === FORMULAIRE === */
+    form {
+      background: linear-gradient(180deg, #ffb84d, #ffa31a);
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 700px;
+      margin: 50px auto;
+      box-shadow: 0 0 15px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeSlide 1s ease-out;
+      color: #222;
+    }
+
+    form:hover {
+      transform: scale(1.01);
+      box-shadow: 0 0 25px rgba(0,0,0,0.25);
+    }
+
+    label {
+      font-weight: bold;
+      color: #333;
+    }
+
+    input, select, textarea {
+      margin-top: 6px;
+      margin-bottom: 12px;
+      padding: 8px;
+      width: 96%;
+      border-radius: 6px;
+      border: 1px solid #bbb;
+      background: #fffaf0;
+      color: #222;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #ff8000;
+      box-shadow: 0 0 5px #ffae42;
+      background: #fff;
+    }
+
+    /* === FIELDSETS (ANIMÉS UN PAR UN) === */
+    fieldset {
+      margin-top: 25px;
+      border-radius: 10px;
+      padding: 15px;
+      border: 1px solid #e67300;
+      background: #ffc266;
+      opacity: 0;
+      transform: translateY(-30px);
+      animation: fadeSlide 1s ease-out forwards;
+    }
+
+    fieldset:nth-of-type(1) { animation-delay: 0.4s; }
+    fieldset:nth-of-type(2) { animation-delay: 0.6s; }
+    fieldset:nth-of-type(3) { animation-delay: 0.8s; }
+    fieldset:nth-of-type(4) { animation-delay: 1s; }
+    fieldset:nth-of-type(5) { animation-delay: 1.2s; }
+
+    legend {
+      font-weight: bold;
+      color: #333;
+    }
+
+    fieldset:hover {
+      background: #ffb84d;
+      transform: scale(1.01);
+    }
+
+    /* === LIGNES PLUS GRASSES === */
+    #nom, #prenom, #mail {
+      font-weight: bold;
+      background: #ffe0b3;
+    }
+
+    /* === BOUTONS === */
+    .boutons {
+      text-align: center;
+      margin-top: 30px;
+      animation: fadeSlide 1.6s ease-out forwards;
+    }
+
+    input[type="submit"], input[type="reset"] {
+      width: 120px;
+      margin: 10px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff9900, #ff6600);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    input[type="submit"]:hover, input[type="reset"]:hover {
+      background: linear-gradient(90deg, #ff6600, #ff9900);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- === EN-TÊTE ANIMÉ === -->
+  <div class="entete">
+    <a href="https://enseignementsuperieur.gouv.bj/" target="_blank">
+      <img src="logo_ministère.jpg" alt="Logo du Ministère du Bénin"
+      title="Aller sur la page du Ministère du Bénin" width="80">
+    </a>
+
+    <h2>BIENVENUE DANS MON SITEWEB</h2>
+
+    <a href="https://pigier-benin.com/" target="_blank">
+      <img src="logo_Pigier.png" alt="Logo de Pigier"
+      title="Aller sur la page de Pigier" width="80">
+    </a>
+  </div>
+
+  <!-- === FORMULAIRE ORANGE ANIMÉ === -->
+  <form method="post" action="traitement.php">
+    <p>
+      <label for="nom">Votre nom :</label>
+      <input type="text" name="nom" id="nom" size="30" maxlength="10">
+    </p>
+
+    <p>
+      <label for="prenom">Votre prénom :</label>
+      <input type="text" name="prenom" id="prenom" size="30" maxlength="10">
+    </p>
+
+    <p>
+      <label for="pseudo">Votre pseudo :</label>
+      <input type="text" name="pseudo" id="pseudo" size="30" maxlength="10">
+    </p>
+
+    <p>
+      <label for="mail">Votre mail :</label>
+      <input type="text" name="mail" id="mail" size="50" maxlength="50">
+    </p>
+
+    <p>
+      <label for="pass">Votre mot de passe :</label>
+      <input type="password" name="pass" id="pass">
+    </p>
+
+    <fieldset>
+      <legend>Choix de nourriture</legend>
+      <label><input type="checkbox" name="frites"> Frites</label><br>
+      <label><input type="checkbox" name="steak"> Steak haché</label><br>
+      <label><input type="checkbox" name="epinards"> Épinards</label><br>
+      <label><input type="checkbox" name="huitres"> Huîtres</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tranche d'âge</legend>
+      <label><input type="radio" name="age" value="moins15"> Moins de 15 ans</label><br>
+      <label><input type="radio" name="age" value="medium15-25"> 15-25 ans</label><br>
+      <label><input type="radio" name="age" value="medium25-40"> 25-40 ans</label><br>
+      <label><input type="radio" name="age" value="plus40"> Plus de 40 ans</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pays de résidence</legend>
+      <label for="pays">Choisissez votre pays :</label><br>
+      <select name="pays" id="pays">
+        <optgroup label="Europe">
+          <option value="france">France</option>
+          <option value="espagne">Espagne</option>
+          <option value="italie">Italie</option>
+          <option value="royaume-uni">Royaume-Uni</option>
+        </optgroup>
+        <optgroup label="Amérique">
+          <option value="canada">Canada</option>
+          <option value="etats-unis">États-Unis</option>
+        </optgroup>
+        <optgroup label="Asie">
+          <option value="chine">Chine</option>
+          <option value="japon">Japon</option>
+        </optgroup>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>Vos coordonnées</legend>
+      <label for="nom2">Nom :</label><br>
+      <input type="text" name="nom2" id="nom2"><br>
+      <label for="prenom2">Prénom :</label><br>
+      <input type="text" name="prenom2" id="prenom2"><br>
+      <label for="email">Email :</label><br>
+      <input type="text" name="email" id="email"><br>
+    </fieldset>
+
+    <fieldset>
+      <legend>Votre souhait</legend>
+      <label><input type="radio" name="souhait" value="riche"> Être riche</label><br>
+      <label><input type="radio" name="souhait" value="celebre"> Être célèbre</label><br>
+      <label><input type="radio" name="souhait" value="intelligent"> Être encore plus intelligent</label><br>
+      <label><input type="radio" name="souhait" value="autre"> Autre...</label><br>
+      <textarea name="precisions" id="precisions" cols="40" rows="4" placeholder="Détaillez ici..."></textarea>
+    </fieldset>
+
+    <p class="boutons">
+      <input type="submit" value="Envoyer">
+      <input type="reset" value="Effacer">
+    </p>
+  </form>
+
+</body>
+</html>

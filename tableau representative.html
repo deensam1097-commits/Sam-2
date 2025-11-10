@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau Représentative</title>
+  <style>
+    /* Fond bleu et style général */
+    body {
+      background: linear-gradient(to bottom right, #4A90E2, #87CEFA);
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* En-tête principale */
+    header {
+      font-size: 3em;
+      color: #333333;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin: 30px 0;
+      animation: pulse 2s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    /* Style des tableaux */
+    table {
+      border: 2px solid black;
+      border-collapse: collapse;
+      width: 80%;
+      margin: 40px auto;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      animation: slideIn 1.5s ease-in-out;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      font-weight: bold; /* toutes les lignes en gras */
+      transition: transform 0.3s ease;
+    }
+
+    table:hover {
+      transform: scale(1.03);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    caption {
+      caption-side: top;
+      font-size: 1.5em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    th, td {
+      border: 1px solid black;
+      padding: 12px;
+      text-align: center;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    tr:hover td {
+      background: #E3F2FD;
+      color: #000;
+    }
+
+    tfoot {
+      background-color: #f0f0f0;
+    }
+
+    /* Animation de conclusion */
+    footer {
+      margin-top: 40px;
+      font-size: 1.2em;
+      font-weight: 500;
+      color: white;
+      animation: fadeUp 2s ease-in-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .highlight {
+      color: #333;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Tableau Représentative</header>
+
+  <table>
+    <caption>Passagers du vol Boeing 730</caption>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Âge</th>
+        <th>Pays</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr><td>François</td><td>43 ans</td><td>France</td></tr>
+      <tr><td>Carmen</td><td>33 ans</td><td>Espagne</td></tr>
+      <tr><td>Michelle</td><td>26 ans</td><td>États-Unis</td></tr>
+      <tr><td>Martine</td><td>34 ans</td><td>France</td></tr>
+      <tr><td>Jonathan</td><td>13 ans</td><td>Australie</td></tr>
+      <tr><td>Xu</td><td>19 ans</td><td>Chine</td></tr>
+    </tbody>
+
+    <tfoot>
+      <tr>
+        <th>Nom</th>
+        <th>Âge</th>
+        <th>Pays</th>
+      </tr>
+    </tfoot>
+  </table>
+
+  <table>
+    <caption>Âges et recommandations de films</caption>
+    <tr>
+      <th>Titre du film</th>
+      <th>Pour enfants ?</th>
+      <th>Pour adolescents ?</th>
+    </tr>
+    <tr>
+      <td>Massacre à la tronçonneuse</td>
+      <td>Non, trop violent</td>
+      <td>Oui</td>
+    </tr>
+    <tr>
+      <td>Les bisounours font du ski</td>
+      <td>Oui, adapté</td>
+      <td>Pas assez violent...</td>
+    </tr>
+    <tr>
+      <td>Lucky Luke, seul contre tous</td>
+      <td colspan="2">Pour toute la famille !</td>
+    </tr>
+  </table>
+
+  <table>
+    <caption>Classement des films</caption>
+    <tr>
+      <th>Titre du film</th>
+      <td>Massacre à la tronçonneuse</td>
+      <td>Les bisounours font du ski</td>
+      <td>Lucky Luke, seul contre tous</td>
+    </tr>
+    <tr>
+      <th>Pour enfants ?</th>
+      <td>Non, trop violent</td>
+      <td>Oui, adapté</td>
+      <td rowspan="2">Pour toute la famille !</td>
+    </tr>
+    <tr>
+      <th>Pour adolescents ?</th>
+      <td>Oui</td>
+      <td>Pas assez violent...</td>
+    </tr>
+  </table>
+
+  <footer>
+    <p>💡 Ces tableaux représentent des <span class="highlight">informations variées</span> de manière claire et stylée.</p>
+    <p>Continue à créer, frère — chaque ligne de code te rapproche du niveau pro 💪</p>
+  </footer>
+
+</body>
+</html>

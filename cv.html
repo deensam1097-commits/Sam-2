@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma Page Dynamique</title>
+
+<style>
+/* === STYLE GLOBAL === */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f3f3f3;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* === ANIMATION D'ENTRÉE GLOBALE === */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === EN-TÊTE === */
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to right, #ff4d4d, #a30000);
+    padding: 15px 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    animation: slideDown 1.5s ease forwards;
+}
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.entete h2 {
+    text-align: center;
+    color: white;
+    font-size: 22px;
+    transition: color 0.4s ease;
+}
+.entete h2:hover {
+    color: #ffe600;
+}
+
+.entete h2 span a {
+    color: #ffe600;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+.entete h2 span a:hover {
+    text-decoration: underline;
+    color: #fff;
+}
+
+.entete img {
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+.entete img:hover {
+    transform: scale(1.1) rotate(3deg);
+}
+
+/* === SECTIONS === */
+.group {
+    background-color: #fff0f0;
+    width: 70%;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+/* Animation d’apparition progressive au défilement */
+.group.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* === TITRES === */
+h1 {
+    color: #ff0000;
+    text-align: center;
+    border-bottom: 2px solid #ff4d4d;
+    padding-bottom: 8px;
+    letter-spacing: 1px;
+    animation: titlePop 0.8s ease forwards;
+}
+@keyframes titlePop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* === INFOS === */
+.info {
+    color: #ff0000;
+    text-decoration: underline;
+}
+
+/* === IMAGE === */
+.img {
+    display: block;
+    margin: 20px auto;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.img:hover {
+    transform: scale(1.15) rotate(10deg);
+    box-shadow: 0 6px 15px rgba(255,0,0,0.5);
+}
+
+/* === LISTES === */
+ol, ul {
+    margin-left: 40px;
+    font-size: 18px;
+    color: #c40000;
+    list-style-position: inside;
+}
+li {
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+li:hover {
+    color: #ff4d4d;
+    transform: translateX(8px);
+}
+
+/* === EFFET DE FOND DYNAMIQUE === */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top left, rgba(255,77,77,0.2), transparent 60%),
+                radial-gradient(circle at bottom right, rgba(255,0,0,0.2), transparent 60%);
+    z-index: -1;
+    animation: backgroundMove 10s infinite alternate ease-in-out;
+}
+@keyframes backgroundMove {
+    from { transform: translate(0,0); }
+    to { transform: translate(-50px,50px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- En-tête -->
+<div class="entete">
+    <a href="https://enseignementsuperieur.gouv.bj/" target="_blank">
+        <img src="logo_ministère.jpg" alt="Logo du Ministère du Bénin" width="80">
+    </a>
+
+    <h2>
+        BIENVENUE DANS MON SITE WEB<br>
+        <span><a href="#Profession">DIASSO Fadl</a></span>
+    </h2>
+
+    <a href="https://pigier-benin.com/" target="_blank">
+        <img src="logo_Pigier.png" alt="Logo de Pigier" width="80">
+    </a>
+</div>
+
+<!-- Informations personnelles -->
+<section class="group">
+    <h1>I - Informations Personnelles</h1>
+    <p><strong class="info">Nom :</strong> DIASSO</p>
+    <p><strong class="info">Prénom :</strong> Fadl</p>
+    <p><strong class="info">Sexe :</strong> Masculin</p>
+    <p><strong class="info">Contact :</strong> 0147076132</p>
+    <p><strong class="info">Mail :</strong> samtyson108@gmail.com</p>
+
+    <a href="page2.html" target="_blank">
+        <img class="img" src="Sam.jpg" alt="Page 2" title="Aller sur la page 2">
+    </a>
+</section>
+
+<!-- Formations -->
+<section class="group">
+    <h1>II - Mes Formations</h1>
+    <ol>
+        <li>CEP</li>
+        <li>BEPC</li>
+        <li>BAC</li>
+    </ol>
+</section>
+
+<!-- Loisirs -->
+<section class="group">
+    <h1>III - Mes Loisirs</h1>
+    <ul>
+        <li>Dormir</li>
+        <li>Manger</li>
+        <li>Musique</li>
+        <li>Sport</li>
+        <li>Voyage</li>
+        <li>Programmation</li>
+    </ul>
+</section>
+
+<!-- Profession -->
+<section class="group" id="Profession">
+    <h1>IV - Situation Professionnelle</h1>
+    <p>
+        L’étudiant en RMS2 mène une vie simple et équilibrée.
+        J'apprends à configurer des réseaux, dépanner du matériel et maîtriser les systèmes d’exploitation.
+        Je consacre mes journées aux cours, au codage et à la pratique sur Packet Tracer, puis aux révisions en soirée.
+        Malgré des moyens limités, je reste organisé, responsable et motivé.
+        Mon temps libre est dédié au sport, à regarder des séries, des mangas et à écouter de la musique.
+        Mon objectif principal est de réussir ma formation, obtenir une certification reconnue et intégrer une entreprise dans le domaine des réseaux informatiques.
+    </p>
+</section>
+
+<!-- === SCRIPT POUR FAIRE APPARAÎTRE LES SECTIONS AU SCROLL === -->
+<script>
+const sections = document.querySelectorAll('.group');
+const showSection = () => {
+    const trigger = window.innerHeight * 0.85;
+    sections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        if (top < trigger) {
+            section.classList.add('show');
+        }
+    });
+};
+window.addEventListener('scroll', showSection);
+showSection(); // pour les premières visibles
+</script>
+
+</body>
+</html>
